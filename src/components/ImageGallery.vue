@@ -23,11 +23,10 @@ const shimmerHeights = ref([])
 
 function generateShimmerHeights() {
   for (let i = 0; i < shimmerCount.value; i++) {
-    const height = Math.floor(Math.random() * 400) + 300
+    const height = getHeight()
     shimmerHeights.value.push(height)
   }
 }
-
 
 const colors = [
   "7c73e6",
@@ -71,40 +70,43 @@ const fonts = [
   "ubuntu"
 ]
 
-
 function createRandom(length) {
   return (Math.floor(Math.random() * length).toString())
 }
 
-
-function random() {
-  return Math.random() > 0.2
+function getHeight() {
+  return Math.floor(Math.random() * 400) + 300
 }
 
+function isMoreTwenyPrecentChance() {
+  return Math.random() > 0.2
+}
 
 async function getImages() {
   try {
 
-    const height = Math.floor(Math.random() * 400) + 300
-    const bg = random() ? colors[createRandom(colors.length)] : null
-    const txt = random() ? captions[createRandom(captions.length)] : null
-    const fontFamily = random() ? fonts[createRandom(fonts.length)] : null
+    const height = getHeight()
+    const bg = isMoreTwenyPrecentChance() ? colors[createRandom(colors.length)] : null
+    const txt = isMoreTwenyPrecentChance() ? captions[createRandom(captions.length)] : null
+    const fontFamily = isMoreTwenyPrecentChance() ? fonts[createRandom(fonts.length)] : null
 
     let url = `https://dummyjson.com/image/400x${height}`
 
-    if (bg) {
+    if (bg !== null) {
       url += `/${bg}/ffffff`
     }
 
     const parameters = []
 
-    if (txt) {
+    if (txt !== null) {
       parameters.push(`text=${txt}`)
     }
-    if (fontFamily) {
+
+    if (fontFamily !== null) {
       parameters.push(`fontFamily=${fontFamily}`)
     }
-    if (parameters.length) {
+
+    if (parameters.length !== 0) {
       url += `?${parameters.join("&")}`
     }
 
@@ -120,7 +122,6 @@ async function getImages() {
 }
 
 async function loadImages() {
-  generateShimmerHeights()
   loading.value = true
 
   try {
@@ -138,15 +139,17 @@ async function loadImages() {
   }
 }
 
-
-onMounted(() => {
+onMounted(function () {
+  generateShimmerHeights()
 
   loadImages()
 
-  const observer = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver(function (entries) {
     if (entries[0].isIntersecting) {
       loadImages()
     }
+  },{
+    rootMargin:"700px"
   })
 
   observer.observe(document.querySelector('.gallery__button-wrapper'))
@@ -171,7 +174,8 @@ onMounted(() => {
             v-if="loading"
             v-for="(index) in shimmerCount"
             :key="index"
-            class="gallery__item">
+            class="gallery__item"
+        >
 
           <div class="gallery__image-wrapper shimmer animate" :style="{ height: shimmerHeights[index] + 'px' }"></div>
         </div>
@@ -181,7 +185,6 @@ onMounted(() => {
     </div>
 
     <div class="gallery__button-wrapper">
-      <!--      <button class="gallery__button" @click="loadImages">Load More</button>-->
     </div>
   </div>
 
