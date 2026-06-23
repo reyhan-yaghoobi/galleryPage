@@ -1,0 +1,100 @@
+.gallery {
+  padding: 20px;
+
+  &__title {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  &__grid {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  &__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__item {
+    margin-bottom: 16px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .shimmer {
+    padding: 5px;
+    width: 95%;
+    margin: 10px auto;
+    background: #ffffff;
+  }
+
+  @keyframes fullView {
+    100% {
+      width: 100%;
+    }
+  }
+
+  .animate {
+    animation: shimmer 3s;
+    animation-iteration-count: infinite;
+    background: linear-gradient(to right, #e6e6e6 5%, #cccccc 25%, #e6e6e6 35%);
+    background-size: 1000px 100%;
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: -1000px 0;
+    }
+    to {
+      background-position: 1000px 0;
+    }
+  }
+
+
+  &__button-wrapper {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  &__button {
+    padding: 10px 20px;
+    border: none;
+    background: #333;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: #555;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery__grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 500px) {
+  .gallery__grid {
+    column-count: 1;
+  }
+}
+
